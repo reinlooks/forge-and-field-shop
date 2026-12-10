@@ -12,7 +12,7 @@ const products = [
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const money = amount => "$" + Number(amount).toFixed(2);
+const money = amount => "GH₵ " + Number(amount).toFixed(2);
 
 let catalog = load("shop-products", products);
 let cart = load("shop-cart", []);
