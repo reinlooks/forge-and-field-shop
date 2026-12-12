@@ -113,13 +113,13 @@ h1 em, h2 em { font-weight: 400; color: #b9cc9b; }
 .support-contact > span { font: 9px var(--mono); letter-spacing: .13em; color: #bfcabe; }
 .support-contact a { font: 700 20px var(--display); color: var(--lime); }
 .support-contact small { color: #d1d8d2; line-height: 1.5; }
-.newsletter { padding: 55px 12%; display: grid; grid-template-columns: 1fr 1.2fr 186px; gap: 8px 40px; align-items: center; }
+.newsletter { padding: 55px 12%; display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px 40px; align-items: center; }
 .newsletter-heading { display: flex; align-items: center; gap: 18px; grid-column: 1; }
-.newsletter-logo { width: 186px; height: 186px; grid-column: 3; grid-row: 1 / 3; border: 1px solid var(--line); }
 .newsletter form { display: flex; border-bottom: 1px solid #a9ada4; grid-column: 2; }
 .newsletter input { border: 0; background: transparent; outline: 0; flex: 1; padding: 13px 5px; min-width: 0; }
 .newsletter > small { grid-column: 2; color: #858982; font-size: 10px; }
-.complaint-section { background: #e7e9df; padding: 55px 9%; display: grid; grid-template-columns: .8fr 1.4fr; gap: 65px; align-items: start; }
+.complaint-section { background: #e7e9df; padding: 55px 9%; display: grid; grid-template-columns: 186px .8fr 1.4fr; gap: 65px; align-items: start; }
+.complaint-logo { width: 186px; height: 186px; border: 1px solid var(--line); }
 .complaint-copy h2 { font: 600 36px/1.1 var(--display); letter-spacing: -.045em; margin: 0 0 18px; }
 .complaint-copy h2 em { color: #82947d; }
 .complaint-copy > p:last-child { color: #60675f; line-height: 1.8; max-width: 380px; }
@@ -219,4 +219,5 @@ dialog::backdrop { background: #12171480; }
   .admin-modal { inset: 0; padding: 22px 17px; }
   .admin-stats { grid-template-columns: 1fr 1fr; }
   .complaint-section { padding: 42px 7%; grid-template-columns: 1fr; gap: 28px; }
+  .complaint-logo { justify-self: start; }
 }
