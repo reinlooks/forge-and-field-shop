@@ -18,6 +18,7 @@ let catalog = load("shop-products", products);
 let cart = load("shop-cart", []);
 let orders = load("shop-orders", []);
 let favorites = load("shop-favorites", []);
+let complaints = load("shop-complaints", []);
 let category = "All";
 let searchText = "";
 let sortMode = "featured";
@@ -58,6 +59,7 @@ function save() {
   localStorage.setItem("shop-cart", JSON.stringify(cart));
   localStorage.setItem("shop-orders", JSON.stringify(orders));
   localStorage.setItem("shop-favorites", JSON.stringify(favorites));
+  localStorage.setItem("shop-complaints", JSON.stringify(complaints));
 }
 
 function escapeHTML(value) {
@@ -239,6 +241,23 @@ $("#newsletter-form").onsubmit = event => {
   event.target.reset();
 };
 
+$("#complaint-form").onsubmit = event => {
+  event.preventDefault();
+  complaints.unshift({
+    id: "CMP-" + Date.now().toString().slice(-6),
+    date: new Date().toLocaleDateString(),
+    name: $("#complaint-name").value.trim(),
+    email: $("#complaint-email").value.trim(),
+    category: $("#complaint-category").value,
+    order: $("#complaint-order").value.trim(),
+    message: $("#complaint-message").value.trim(),
+    status: "New"
+  });
+  save();
+  event.target.reset();
+  showToast("Complaint submitted. We’ll review it soon.");
+};
+
 function renderAdmin() {
   const root = $("#admin-content");
   if (adminTab === "overview") {
@@ -249,6 +268,7 @@ function renderAdmin() {
         <div class="stat-card"><small>Units in stock</small><strong>${catalog.reduce((sum, p) => sum + Number(p.stock), 0)}</strong></div>
         <div class="stat-card"><small>Orders placed</small><strong>${orders.length}</strong></div>
         <div class="stat-card"><small>Sales recorded</small><strong>${money(revenue)}</strong></div>
+        <div class="stat-card"><small>Complaints</small><strong>${complaints.length}</strong></div>
       </div>
       <div class="admin-toolbar"><h3>Recent orders</h3></div>${orderTable(orders.slice(0, 5))}`;
   } else if (adminTab === "products") {
@@ -265,8 +285,18 @@ function renderAdmin() {
       cart = cart.filter(item => item.id !== button.dataset.delete);
       save(); renderProducts(); renderCart(); renderAdmin();
     });
-  } else {
+  } else if (adminTab === "orders") {
     root.innerHTML = `<div class="admin-toolbar"><h3>Orders · ${orders.length} total</h3></div>${orderTable(orders)}`;
+  } else {
+    root.innerHTML = `<div class="admin-toolbar"><h3>Complaints · ${complaints.length} total</h3></div>${complaintTable()}`;
+    $$("[data-complaint-status]").forEach(select => select.onchange = () => {
+      const complaint = complaints.find(item => item.id === select.dataset.complaintStatus);
+      if (!complaint) return;
+      complaint.status = select.value;
+      save();
+      renderAdmin();
+      showToast("Complaint status updated.");
+    });
   }
 }
 
@@ -288,6 +318,23 @@ function orderTable(list) {
     <tbody>${list.map(order => `<tr>
       <td>${escapeHTML(order.id)}</td><td>${escapeHTML(order.date)}</td><td>${order.items}</td>
       <td>${money(order.total)}</td><td>${escapeHTML(order.status)}</td>
+    </tr>`).join("")}</tbody></table></div>`;
+}
+
+function complaintTable() {
+  if (!complaints.length) return `<p class="empty-state">No complaints yet. Customer submissions will appear here.</p>`;
+  return `<div class="admin-table-wrap"><table class="admin-table complaint-table">
+    <thead><tr><th>Reference</th><th>Customer</th><th>Issue</th><th>Message</th><th>Status</th></tr></thead>
+    <tbody>${complaints.map(complaint => `<tr>
+      <td><strong>${escapeHTML(complaint.id)}</strong><br><small>${escapeHTML(complaint.date)}</small></td>
+      <td>${escapeHTML(complaint.name)}<br><small>${escapeHTML(complaint.email)}</small>${complaint.order ? `<br><small>Order: ${escapeHTML(complaint.order)}</small>` : ""}</td>
+      <td>${escapeHTML(complaint.category)}</td>
+      <td><div class="complaint-message">${escapeHTML(complaint.message)}</div></td>
+      <td><select class="status-select" data-complaint-status="${complaint.id}" aria-label="Complaint status">
+        ${["New", "In progress", "Resolved"].map(status =>
+          `<option${complaint.status === status ? " selected" : ""}>${status}</option>`
+        ).join("")}
+      </select></td>
     </tr>`).join("")}</tbody></table></div>`;
 }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forge &amp; Field — Mechanical Supply</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="announcement">
@@ -23,6 +23,7 @@
       <a href="#shop" data-category-link="Tools">Tools</a>
       <a href="#shop" data-category-link="Workshop">Workshop</a>
       <a href="#about">Our standard</a>
+      <a href="#support">Workshop support</a>
     </nav>
 
     <div class="header-actions">
@@ -52,7 +53,7 @@
 
       <div class="hero-art">
         <div class="hero-orbit"></div>
-        <div class="hero-tool">⚙</div>
+        <img class="hero-logo" src="images/Logo lock.jpeg" alt="Forge and Field mechanical logo">
         <div class="art-tag">FIELD<br>TESTED <b>↗</b></div>
         <div class="art-caption">BUILT FOR<br>THE WORK</div>
       </div>
@@ -113,6 +114,23 @@
       <a class="button button-outline" href="mailto:hello@example.com">Talk to the team <span>↗</span></a>
     </section>
 
+    <section class="support-band" id="support">
+      <div class="support-symbol">⚙</div>
+      <div>
+        <p class="eyebrow">WORKSHOP SUPPORT</p>
+        <h2>Every machine.<br><em>One reliable team.</em></h2>
+      </div>
+      <div class="support-details">
+        <p>Our mechanics work on all types of mechanical machines, from workshop tools to larger equipment.</p>
+        <p><strong>Location:</strong> Ho Technical University Campus</p>
+      </div>
+      <div class="support-contact">
+        <span>NEED HELP?</span>
+        <a href="tel:+233248583233">0248583233 <b>↗</b></a>
+        <small>When you call our team, we are always on the line to help you.</small>
+      </div>
+    </section>
+
     <section class="newsletter">
       <div>
         <p class="eyebrow">A BETTER KIND OF INBOX</p>
@@ -125,6 +143,35 @@
       </form>
       <small>Occasional workshop notes, new gear, and useful advice.</small>
     </section>
+
+    <section class="complaint-section" id="complaints">
+      <div class="complaint-copy">
+        <p class="eyebrow">CUSTOMER SUPPORT</p>
+        <h2>Tell us what<br><em>went wrong.</em></h2>
+        <p>Share your concern and our workshop team will review it. Your submission will be saved for follow-up.</p>
+      </div>
+      <form id="complaint-form" class="complaint-form">
+        <div class="form-row">
+          <label>Full name<input id="complaint-name" required maxlength="60" autocomplete="name"></label>
+          <label>Email address<input id="complaint-email" type="email" required maxlength="100" autocomplete="email"></label>
+        </div>
+        <div class="form-row">
+          <label>Issue type
+            <select id="complaint-category" required>
+              <option value="">Choose an issue</option>
+              <option>Order or delivery</option>
+              <option>Product quality</option>
+              <option>Wrong or missing item</option>
+              <option>Payment</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Order number <span class="optional">(optional)</span><input id="complaint-order" maxlength="30" placeholder="e.g. SHOP-123456"></label>
+        </div>
+        <label>Complaint<textarea id="complaint-message" required rows="5" maxlength="600" placeholder="Describe what happened and how we can help."></textarea></label>
+        <button class="button button-dark" type="submit">Submit complaint <span>→</span></button>
+      </form>
+    </section>
   </main>
 
   <footer>
@@ -133,7 +180,7 @@
       <span>FORGE &amp; FIELD<small>MECHANICAL SUPPLY CO.</small></span>
     </a>
     <span>© 2025 Forge &amp; Field Supply Co.</span>
-    <div><a href="#about">About</a><a href="mailto:hello@example.com">Contact</a><a href="#shop">Shipping &amp; returns</a></div>
+    <div><a href="#about">About</a><a href="#support">Contact</a><a href="#shop">Shipping &amp; returns</a></div>
   </footer>
 
   <div class="overlay" id="overlay"></div>
@@ -161,6 +208,7 @@
       <button class="active" data-admin-tab="overview">Overview</button>
       <button data-admin-tab="products">Products</button>
       <button data-admin-tab="orders">Orders</button>
+      <button data-admin-tab="complaints">Complaints</button>
     </div>
     <div id="admin-content"></div>
   </section>
@@ -188,6 +236,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status"></div>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
