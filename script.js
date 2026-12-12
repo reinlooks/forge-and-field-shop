@@ -7,7 +7,26 @@ const products = [
   { id: "p6", name: "Metric Bolt Assortment", image: "images/metric bolt assortment.jpg", category: "Parts", price: 34, stock: 7, badge: "LOW STOCK", description: "Zinc-plated, mixed M6–M12 fasteners.", icon: "🔩" },
   { id: "p7", name: "Heavy-Duty Bench Vise", image: "images/heavy duty bench vise.jpg", category: "Workshop", price: 149, stock: 5, badge: "WORKSHOP PICK", description: "Forged steel body, 4-inch jaw opening.", icon: "🗜️" },
   { id: "p8", name: "Adjustable spanner", image: "images/adjustable spanner.jpg", category: "Tools", price: 18, stock: 20, badge: "NEW", description: "Adjustable spanner for a firm grip.", icon: "⚙️" },
-  { id: "p9", name: "Universal Bearing Kit", image: "images/universal bearing kit.jpg", category: "Parts", price: 56, stock: 11, badge: "", description: "Sealed bearing set for common repairs.", icon: "◎" }
+  { id: "p9", name: "Universal Bearing Kit", image: "images/universal bearing kit.jpg", category: "Parts", price: 56, stock: 11, badge: "", description: "Sealed bearing set for common repairs.", icon: "◎" },
+  { id: "p10", name: "Brake Caliper Tool", image: "images/brake caliper tool.jpg", category: "Tools", price: 185, stock: 12, badge: "NEW", description: "Heavy-duty tool for safe brake caliper compression.", icon: "🔧" },
+  { id: "p11", name: "Brake Pads", image: "images/brake pads.jpg", category: "Parts", price: 320, stock: 16, badge: "SHOP PICK", description: "Durable replacement pads for reliable stopping power.", icon: "◉" },
+  { id: "p12", name: "Engine Belts", image: "images/engine belts.jpg", category: "Parts", price: 95, stock: 22, badge: "", description: "Heat-resistant drive belts for dependable engine operation.", icon: "◎" },
+  { id: "p13", name: "Engine Oil", image: "images/engine oil.jpg", category: "Parts", price: 145, stock: 30, badge: "BESTSELLER", description: "Multi-grade motor oil for smooth engine performance.", icon: "◉" },
+  { id: "p14", name: "Exhaust Pipe", image: "images/exhaust pipe.jpg", category: "Parts", price: 480, stock: 8, badge: "", description: "Corrosion-resistant exhaust pipe for a secure fit.", icon: "◎" },
+  { id: "p15", name: "Fuel Injector", image: "images/fuel ejector.jpg", category: "Parts", price: 265, stock: 14, badge: "NEW", description: "Precision fuel injector for efficient fuel delivery.", icon: "⟲" },
+  { id: "p16", name: "Engine Gasket", image: "images/gasket.jpg", category: "Parts", price: 110, stock: 18, badge: "", description: "Reliable sealing gasket for engine repairs.", icon: "◎" },
+  { id: "p17", name: "Grease Gun", image: "images/grease gun.jpg", category: "Tools", price: 210, stock: 13, badge: "WORKSHOP PICK", description: "High-pressure grease gun for clean, precise lubrication.", icon: "🔧" },
+  { id: "p18", name: "Vehicle Headlight", image: "images/headlight.jpg", category: "Parts", price: 380, stock: 10, badge: "", description: "Bright replacement headlight for safer night driving.", icon: "◉" },
+  { id: "p19", name: "Hydraulic Floor Jack", image: "images/hydraulic floor jack.jpg", category: "Tools", price: 890, stock: 7, badge: "WORKSHOP PICK", description: "Low-profile hydraulic jack with smooth lifting action.", icon: "🗜️" },
+  { id: "p20", name: "Digital Multimeter", image: "images/multimeter.jpg", category: "Tools", price: 240, stock: 15, badge: "NEW", description: "Accurate digital tester for voltage, current, and resistance.", icon: "⚙️" },
+  { id: "p21", name: "Oil Filter Set", image: "images/oil filters.jpg", category: "Parts", price: 135, stock: 20, badge: "", description: "Quality oil filters for cleaner engine lubrication.", icon: "◉" },
+  { id: "p22", name: "Pliers Set", image: "images/pliers set.jpg", category: "Tools", price: 175, stock: 17, badge: "BESTSELLER", description: "Versatile pliers set for gripping, cutting, and bending.", icon: "🔧" },
+  { id: "p23", name: "Premium Clutch Kit", image: "images/premium clutch kit.jpg", category: "Parts", price: 1650, stock: 5, badge: "LOW STOCK", description: "Complete clutch kit for smooth and dependable gear changes.", icon: "⚙️" },
+  { id: "p24", name: "Radiator", image: "images/radiator.jpg", category: "Parts", price: 980, stock: 6, badge: "WORKSHOP PICK", description: "Durable radiator for efficient engine cooling.", icon: "◎" },
+  { id: "p25", name: "Screwdriver Set", image: "images/screw driver set.jpg", category: "Tools", price: 160, stock: 21, badge: "", description: "Ergonomic screwdriver set for workshop and repair tasks.", icon: "🔧" },
+  { id: "p26", name: "Spark Plug", image: "images/spark plug.jpg", category: "Parts", price: 75, stock: 28, badge: "BESTSELLER", description: "Reliable spark plug for strong and consistent ignition.", icon: "◎" },
+  { id: "p27", name: "Tail Light", image: "images/tail lights.jpg", category: "Parts", price: 295, stock: 12, badge: "NEW", description: "Bright replacement tail light for clear rear visibility.", icon: "◉" },
+  { id: "p28", name: "Tire Pressure Gauge", image: "images/tire pressure gauge.jpg", category: "Tools", price: 125, stock: 24, badge: "", description: "Easy-read gauge for accurate tire pressure checks.", icon: "⚙️" }
 ];
 
 const $ = selector => document.querySelector(selector);
